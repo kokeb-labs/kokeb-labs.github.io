@@ -1,0 +1,24 @@
+# Kokeb Labs
+
+> Open, MIT-licensed, brand-free drivers, firmware building blocks and tools for embedded systems, built to a safety-critical process (MISRA C++:2023, independent review, fuzzing, mutation testing, coverage gates, release candidates, assurance levels). Every release carries an SBOM, a vulnerability scan and signed build provenance. Nothing here depends on a product or a board.
+
+## Start here
+
+- [Portal](https://kokeb-labs.github.io/): what the organisation is and how the projects fit together.
+- [Projects](https://kokeb-labs.github.io/projects/): every public repository, its role, and the chip drivers with chip and bus.
+- [Principles and how we build](https://kokeb-labs.github.io/principles/): the safety-critical process and the assurance and hardware validation levels.
+- [Roadmap](https://kokeb-labs.github.io/roadmap/): what is done, in progress and planned.
+- [Contributing](https://kokeb-labs.github.io/contributing/): how to request or add a driver.
+
+## kb-core (the core library)
+
+- [kb-core documentation](https://kokeb-labs.github.io/kb-core/latest/): concepts, parts, examples, handlers and design.
+- [Configurator](https://kokeb-labs.github.io/kb-core/latest/app/): pick a target, drivers and options; runs in the browser, also offline.
+- [Port SDK](https://kokeb-labs.github.io/kb-core/latest/port-sdk/): what a port to a new chip family implements.
+- [Assurance](https://kokeb-labs.github.io/kb-core/latest/assurance/): evidence per release and the known-vulnerability scan.
+- [Lessons learned](https://kokeb-labs.github.io/kb-core/latest/lessons-learned/): problem, cause and rule for each past failure.
+
+## Source
+
+- [kokeb-labs on GitHub](https://github.com/kokeb-labs): kb-core, ci-tools, the driver factory and template.
+- [kokeb-labs-drivers on GitHub](https://github.com/kokeb-labs-drivers): one repository per chip driver, and the ESP32 and STM32 ports.
