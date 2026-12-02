@@ -5,8 +5,8 @@ when.
 
 ## 2026-12-02
 
-- Added `robots.txt`: all crawlers allowed, with a pointer to the sitemap. The kb-core site lives under the same host,
-  so this one file serves both.
+- Added `robots.txt`: every crawler allowed, search engines and AI agents named explicitly so the intent is clear, with a
+  pointer to the sitemap. The kb-core site lives under the same host, so this one file serves both.
 
 ## 2026-11-15
 
