@@ -7,6 +7,8 @@ when.
 
 - Added `robots.txt`: every crawler allowed, search engines and AI agents named explicitly so the intent is clear, with a
   pointer to the sitemap. The kb-core site lives under the same host, so this one file serves both.
+- Added `llms.txt`: a short, linked summary of the organisation and the kb-core documentation for AI agents and
+  crawlers.
 
 ## 2026-11-15
 
