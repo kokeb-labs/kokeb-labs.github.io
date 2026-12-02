@@ -1,0 +1,20 @@
+# Kokeb Labs is open source (MIT). Search engines and AI agents are welcome: nothing on this site is private.
+# The named groups below repeat the default on purpose, so that the intent is explicit for AI crawlers and agents.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://kokeb-labs.github.io/sitemap.xml
