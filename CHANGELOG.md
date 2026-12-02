@@ -3,6 +3,11 @@
 All notable changes to the portal are written here. The site is not versioned; this log records what changed and
 when.
 
+## 2026-12-02
+
+- Added `robots.txt`: all crawlers allowed, with a pointer to the sitemap. The kb-core site lives under the same host,
+  so this one file serves both.
+
 ## 2026-11-15
 
 - Refreshed every page so a newcomer can see what Kokeb Labs is: the home page, a projects page with every public
