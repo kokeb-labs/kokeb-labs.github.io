@@ -24,7 +24,7 @@ This is where things stand, in order. We don't publish dates: a step moves to do
    repositories are not public yet. Drivers stay usable without them.
 5. **Open boards** <span class="kb-badge kb-badge--amber">Started</span>
    Open KiCad boards built around the drivers, in the
-   [kokeb-labs-open-boards](https://github.com/kokeb-labs-open-boards) organisation, each traced from its needs to its
+   [kokeb-labs-boards](https://github.com/kokeb-labs-boards) organisation, each traced from its needs to its
    test results. `board-template`, the parts library and the circuit-block library exist; the first board, a BMP581
    breakout, is at concept stage and nothing has been built or verified yet.
 6. **Tools for users**

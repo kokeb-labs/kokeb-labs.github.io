@@ -11,7 +11,7 @@ one required check, `CI gate`. They live in three GitHub organisations:
 | --- | --- |
 | [kokeb-labs](https://github.com/kokeb-labs) | The tooling and process: templates, CI, the handbook, the engineering standard, this portal |
 | [kokeb-labs-drivers](https://github.com/kokeb-labs-drivers) | The chip drivers and the driver request pipeline |
-| [kokeb-labs-open-boards](https://github.com/kokeb-labs-open-boards) | Open boards, their KiCad parts library and circuit blocks |
+| [kokeb-labs-boards](https://github.com/kokeb-labs-boards) | Open boards, their KiCad parts library and circuit blocks |
 
 <!-- figure: system-map -->
 <picture>
@@ -148,9 +148,9 @@ get:
 
 | Repository | What it is | Status |
 | --- | --- | --- |
-| [`board-bmp581-breakout`](https://github.com/kokeb-labs-open-boards/board-bmp581-breakout) | The first board: a breakout for the Bosch BMP581 pressure sensor, built around `driver-bmp581` | Concept: nothing built or verified |
-| [`kokeb-libs`](https://github.com/kokeb-labs-open-boards/kokeb-libs) | KiCad symbols, footprints and 3D models, each with a review status and a datasheet reference | Concept: record format and checker exist, no library files yet |
-| [`kokeb-blocks`](https://github.com/kokeb-labs-open-boards/kokeb-blocks) | Reusable circuit blocks (power, interfaces, sensor front ends) that boards are assembled from | Concept: record format and checker exist, no blocks yet |
+| [`board-bmp581-breakout`](https://github.com/kokeb-labs-boards/board-bmp581-breakout) | The first board: a breakout for the Bosch BMP581 pressure sensor, built around `driver-bmp581` | Concept: nothing built or verified |
+| [`kokeb-libs`](https://github.com/kokeb-labs-boards/kokeb-libs) | KiCad symbols, footprints and 3D models, each with a review status and a datasheet reference | Concept: record format and checker exist, no library files yet |
+| [`kokeb-blocks`](https://github.com/kokeb-labs-boards/kokeb-blocks) | Reusable circuit blocks (power, interfaces, sensor front ends) that boards are assembled from | Concept: record format and checker exist, no blocks yet |
 
 ## In development <span class="kb-badge kb-badge--amber">Not public yet</span>
 
