@@ -81,4 +81,5 @@ next.
 Be kind and specific: the [code of conduct](https://github.com/kokeb-labs/.github/blob/main/CODE_OF_CONDUCT.md)
 applies everywhere. Full details are in the
 [contributing guide](https://github.com/kokeb-labs/.github/blob/main/CONTRIBUTING.md). Questions and ideas go to
-[Discussions](https://github.com/kokeb-labs/.github/discussions); anything else to <kokeblabs@gmail.com>.
+[Discussions](https://github.com/kokeb-labs/.github/discussions). Report a security issue privately through the
+affected repository's **Security** tab.
