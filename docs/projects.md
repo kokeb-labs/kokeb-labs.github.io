@@ -1,25 +1,30 @@
 ---
-description: Every public Kokeb Labs project, what it is for, how far along it is and where its documentation lives.
+description: Every Kokeb Labs project, what it is for, how far along it is and where its documentation lives.
 ---
 
 # Projects
 
 Every public repository is MIT licensed and checked by the same CI: a strict docs build, lint, the DCO sign-off and
-one required check, `CI gate`. They live in three GitHub organisations:
+one required check, `CI gate`. They live in six GitHub organisations:
 
 | Organisation | Holds |
 | --- | --- |
 | [kokeb-labs](https://github.com/kokeb-labs) | The tooling and process: templates, CI, the handbook, the engineering standard, this portal |
-| [kokeb-labs-drivers](https://github.com/kokeb-labs-drivers) | The chip drivers and the driver request pipeline |
+| [kokeb-labs-platform](https://github.com/kokeb-labs-platform) | kb-core, the firmware core, and Pulsar, Nebula and Probe for Linux devices and fleets |
+| [kokeb-labs-drivers](https://github.com/kokeb-labs-drivers) | The chip drivers, the ESP32 and STM32 ports and the driver request pipeline |
 | [kokeb-labs-boards](https://github.com/kokeb-labs-boards) | Open boards, their KiCad parts library and circuit blocks |
+| [kokeb-labs-hil](https://github.com/kokeb-labs-hil) | Hardware-in-the-loop stations for testing on real boards (private for now) |
+| [kokeb-labs-robotics](https://github.com/kokeb-labs-robotics) | Tools to design, simulate and drive robots (private for now) |
+
+To search and filter all of them at once, use [Explore the projects](learn/explore.md).
 
 <!-- figure: system-map -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/system-map.dark.svg">
   <img src="diagrams/system-map.svg"
-    alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a
-    driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the
-    handbook and driver-requests start, check and release every repository.">
+    alt="System map: your firmware calls chip drivers, directly or through kb-core; a driver reaches the chip
+    only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-
+    requests start, check and release every repository.">
 </picture>
 <!-- /figure -->
 
@@ -29,7 +34,7 @@ one required check, `CI gate`. They live in three GitHub organisations:
 write a short port class for your bus and the driver does the rest. Each has a host example that runs on your PC, an
 ESP32 example, a documentation site built from the datasheet, and a Doxygen API reference.
 
-Today there are 22, all tagged `v0.1.0-rc.1`. That is a release candidate: host-tested against a model of the chip,
+Today there are 24, each at a release candidate such as `v0.1.0-rc.1`: host-tested against a model of the chip,
 fuzzed and MISRA-checked, **not yet verified on hardware** (level H0, see [how we build](principles.md#hardware-validation-levels)).
 
 | Driver | Chip | Bus |
@@ -51,10 +56,12 @@ fuzzed and MISRA-checked, **not yet verified on hardware** (level H0, see [how w
 | [`driver-pca9685`](https://kokeb-labs-drivers.github.io/driver-pca9685/) | NXP PCA9685 16-channel 12-bit PWM controller | I2C |
 | [`driver-pcal9555`](https://kokeb-labs-drivers.github.io/driver-pcal9555/) | NXP PCA9555 and PCAL9555A 16-bit GPIO expanders | I2C |
 | [`driver-pf1550`](https://kokeb-labs-drivers.github.io/driver-pf1550/) | NXP PF1550 power management IC: Li-ion charger, three bucks, three LDOs | I2C |
+| [`driver-se05x`](https://kokeb-labs-drivers.github.io/driver-se05x/) | NXP EdgeLock SE05x secure elements (SE050, SE051, SE052): keys, signatures, attestation and secure storage | I2C |
 | [`driver-sfm-flow-meter`](https://kokeb-labs-drivers.github.io/driver-sfm-flow-meter/) | Sensirion SFM family mass flow meters, SFM3000 to SFM6000D | I2C |
 | [`driver-tle92466ed`](https://kokeb-labs-drivers.github.io/driver-tle92466ed/) | Infineon TLE92466ED six-channel low-side solenoid driver | SPI |
 | [`driver-tmc5160`](https://kokeb-labs-drivers.github.io/driver-tmc5160/) | Trinamic TMC5160 and TMC5160A stepper motor controller and driver | SPI, UART |
 | [`driver-tmc9660`](https://kokeb-labs-drivers.github.io/driver-tmc9660/) | TMC9660 servo controller and gate driver | SPI, UART |
+| [`driver-tmp117`](https://kokeb-labs-drivers.github.io/driver-tmp117/) | Texas Instruments TMP117 high-accuracy digital temperature sensor | I2C |
 | [`driver-ws2812-rmt`](https://kokeb-labs-drivers.github.io/driver-ws2812-rmt/) | Single-wire addressable RGB and RGBW LEDs (WS2812, SK6812 and compatible), ESP32 RMT port | Timed bit stream |
 
 Related repositories:
@@ -152,13 +159,73 @@ get:
 | [`kokeb-libs`](https://github.com/kokeb-labs-boards/kokeb-libs) | KiCad symbols, footprints and 3D models, each with a review status and a datasheet reference | Concept: record format and checker exist, no library files yet |
 | [`kokeb-blocks`](https://github.com/kokeb-labs-boards/kokeb-blocks) | Reusable circuit blocks (power, interfaces, sensor front ends) that boards are assembled from | Concept: record format and checker exist, no blocks yet |
 
-## In development <span class="kb-badge kb-badge--amber">Not public yet</span>
+## Platform { #platform }
 
-- **kb-core**, the framework: interface concepts, handlers that join drivers to them, small RTOS wrappers and
-  utilities, with chip drivers pinned as release tags. Pick your MCU, RTOS and drivers in one CMake file; only what
-  you pick is built.
-- **MCU ports** for ESP32 and STM32: ready-made implementations of the bus, GPIO, timer and RTOS interfaces that
-  drivers and handlers bind to.
+### kb-core <span class="kb-badge kb-badge--teal">Release candidate</span>
 
-These repositories are private while they are in development. Drivers do not depend on them: a driver works with
-a port class you write yourself, and that stays true. See the [roadmap](roadmap.md).
+**The firmware core Kokeb Labs microcontroller products are built on.** kb-core sits between the chip drivers and a
+board: an error model, RTOS wrappers for FreeRTOS, ThreadX or none, bus and pin contracts, DMA buffers, and a
+handler for each driver that starts it, schedules it and reports its health. Pick an MCU, an RTOS and drivers in one
+CMake file; only what you pick is built. The current release candidate pins 23 chip drivers.
+
+- A configurator that runs in your browser, also offline: pick a target, drivers and options, and download a pinned
+  project with its SBOMs, licence report and build files.
+- A port SDK that says exactly what a port to a new chip family implements.
+- Assurance pages with the evidence for each release and a known-vulnerability scan.
+
+[Documentation](https://kokeb-labs-platform.github.io/kb-core/latest/){ .md-button .md-button--primary }
+[Configurator](https://kokeb-labs-platform.github.io/kb-core/latest/app/){ .md-button }
+[Repository](https://github.com/kokeb-labs-platform/kb-core){ .md-button }
+
+### MCU ports <span class="kb-badge kb-badge--teal">Release candidates</span>
+
+**Ready-made implementations of kb-core's bus, pin and timer contracts**, so drivers and handlers run on
+those MCUs with no port code of your own. Drivers still work without kb-core: a port class you write yourself stays a
+supported way to use them.
+
+| Port | MCU | Documentation |
+| --- | --- | --- |
+| [`port-esp32`](https://github.com/kokeb-labs-drivers/port-esp32) | Espressif ESP32 family on ESP-IDF | [port-esp32 docs](https://kokeb-labs-drivers.github.io/port-esp32/) |
+| [`port-stm32`](https://github.com/kokeb-labs-drivers/port-stm32) | ST STM32 families | [port-stm32 docs](https://kokeb-labs-drivers.github.io/port-stm32/) |
+
+### Pulsar, Nebula and Probe <span class="kb-badge kb-badge--amber">Private for now</span>
+
+For products with a Linux computer and for fleets of devices. Their repositories are private while they are prepared
+for release.
+
+| Project | What it is |
+| --- | --- |
+| **Pulsar** | An embedded Linux for devices that have to be secure and easy to update |
+| **Nebula** | The fleet cloud: device identity, updates and a console to see it all |
+| **Probe** | The small agent that joins a Pulsar device to Nebula (on its way) |
+
+## HIL stations <span class="kb-badge kb-badge--amber">Private for now</span> { #hil-stations }
+
+**Real hardware that people and agents can share safely.** A HIL station is a small computer wired to real boards: it
+can power them, reset them, read them and watch them. You lease a board, every action is checked against the lease
+and the board's limits, and the station keeps a record. HIL is how a driver moves from H0 to H1.
+
+| Project | What it is |
+| --- | --- |
+| **Stations** | The software that runs a bench of real boards, for people and agents alike |
+| **HIL Deck** | The app for people: every station and board at a glance, on the desktop or in a browser |
+| **Depot** | The reviewed catalogue of tools a station may use |
+| **Pusher** | A small helper that presses a board's buttons on command |
+
+The repositories are private for now. The [HIL organisation](https://github.com/kokeb-labs-hil) profile explains how
+it works.
+
+## Robotics <span class="kb-badge kb-badge--amber">Private for now</span> { #robotics }
+
+**Tools to design, simulate and run robots.** Take a robot from CAD to a simulation that behaves, get it ready for
+training, and drive real and simulated arms from one app. Nothing here has been verified on real hardware yet.
+
+| Project | What it is |
+| --- | --- |
+| **Studios** | Desktop apps to prepare robots for simulation and drive them, real or simulated |
+| **CAD to simulation** | Turn a robot designed in CAD into a model a simulator can run |
+| **Eskista** | Our humanoid robot family, in design |
+| **Robot assets** | Versioned robot models that the apps share |
+
+The repositories are private while their licences and the terms of third-party models are settled. The
+[robotics organisation](https://github.com/kokeb-labs-robotics) profile shows what is in progress.

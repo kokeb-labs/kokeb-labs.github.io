@@ -3,6 +3,19 @@
 All notable changes to the portal are written here. The site is not versioned; this log records what changed and
 when.
 
+## 2026-12-18
+
+- New **Learn** tab: a start page with reading paths for firmware, hardware, devices and fleets, robotics, quality
+  and contributing; a walk through every layer from the chip to the cloud, with a step-through of one pressure reading
+  from the sensor to the console; a project explorer with search and filters by area, status and bus; every
+  documentation site in one filterable table; and a glossary.
+- New figure: Kokeb Labs from the chip to the cloud. The system map now shows kb-core as a public release candidate.
+- The home, projects and roadmap pages cover all six organisations: 24 drivers, kb-core and the ESP32 and STM32 ports
+  as public release candidates, and Pulsar, Nebula, Probe, the HIL stations and the robotics tools as private for now.
+- `llms.txt` points to the Learn pages and to kb-core's documentation at its new address.
+- Small learning components (`docs/assets/learn/`): the pages stay readable without them, and they add controls only
+  to content that is already there.
+
 ## 2026-12-02
 
 - Added `robots.txt`: every crawler allowed, search engines and AI agents named explicitly so the intent is clear, with a
