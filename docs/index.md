@@ -1,6 +1,6 @@
 ---
 title: Embedded C++ for any MCU
-description: Kokeb Labs builds open-source C++20 chip drivers, a firmware framework and the tooling and process that keep them trustworthy.
+description: Kokeb Labs builds open-source C++20 chip drivers, the kb-core firmware core, open boards and the tooling and process that keep them trustworthy.
 hide:
   - navigation
   - toc
@@ -12,40 +12,42 @@ hide:
 # Write the driver once. Run it on any MCU.
 
 <p>Kokeb Labs builds the software between your firmware and the chips on your board: C++20 drivers that never call
-a vendor SDK, a framework that joins them, and the tools and process that keep them trustworthy. You give a driver a
+a vendor SDK, kb-core to join them into a product, and the tools and process that keep them trustworthy. You give a driver a
 few small functions for your bus, and the same code runs on ESP32, STM32, RP2040 or your laptop, where its tests
 run without hardware. MIT licensed.</p>
 
 [Browse the drivers](projects.md#chip-drivers){ .md-button .md-button--primary }
+[Learn how it fits](learn/index.md){ .md-button }
 [Request a driver](contributing.md#request-a-driver){ .md-button }
 [GitHub](https://github.com/kokeb-labs){ .md-button }
 </div>
 
 ## What Kokeb Labs is
 
-*Kokeb (ኮከብ) means "star" in Amharic.* Kokeb Labs is one project with four parts:
+*Kokeb (ኮከብ) means "star" in Amharic.* Kokeb Labs builds every layer between a chip on a board and the people who
+look after a fleet of devices, in six areas:
 
 <div class="grid cards" markdown>
 
-- **Chip drivers**
+- **Chip drivers** <span class="kb-badge kb-badge--teal">Public</span>
 
     ---
 
-    One public repository per chip, named `driver-<chip>`: 22 today, from ADCs, encoders and sensors to motor
-    controllers and a CANopen client. Each is a header-only C++20 library with a datasheet-backed documentation site.
+    One repository per chip, named `driver-<chip>`: 24 today, from ADCs, encoders and sensors to motor controllers, a
+    secure element and a CANopen client. Each is a header-only C++20 library with its own documentation site.
 
     [See the drivers](projects.md#chip-drivers)
 
-- **Tooling and process**
+- **Platform** <span class="kb-badge kb-badge--teal">kb-core public</span>
 
     ---
 
-    `driver-template` starts a driver in one command, `ci-tools` gives every repository the same checks, docs and
-    releases, and `espidf-tools` builds ESP-IDF apps. The handbook holds the rules the checks enforce.
+    `kb-core` joins drivers into a product: errors, RTOS, bus contracts, DMA and a handler per driver, with ready
+    ports for ESP32 and STM32. Pulsar, Nebula and Probe, for Linux devices and fleets, are private for now.
 
-    [See the tooling](projects.md#tooling-and-process)
+    [See the platform](projects.md#platform)
 
-- **Open boards**
+- **Open boards** <span class="kb-badge kb-badge--amber">Concept</span>
 
     ---
 
@@ -54,33 +56,53 @@ run without hardware. MIT licensed.</p>
 
     [See the boards](projects.md#open-boards)
 
-- **A framework, coming**
+- **Tooling and process** <span class="kb-badge kb-badge--teal">Public</span>
 
     ---
 
-    `kb-core` joins drivers to ports and an RTOS layer, with ports for ESP32 and STM32. It is in development and not
-    public yet. Drivers do not wait for it: they work on their own.
+    `driver-template` starts a driver in one command, `ci-tools` gives every repository the same checks, docs and
+    releases, and `espidf-tools` builds ESP-IDF apps. The handbook holds the rules the checks enforce.
 
-    [Read the roadmap](roadmap.md)
+    [See the tooling](projects.md#tooling-and-process)
+
+- **HIL stations** <span class="kb-badge kb-badge--amber">Private for now</span>
+
+    ---
+
+    Benches of real boards that people and AI agents share safely, to flash and test firmware on hardware with a
+    record of every action. HIL is how a driver moves from a model to a real chip.
+
+    [How HIL works](learn/system.md#hil-stations)
+
+- **Robotics** <span class="kb-badge kb-badge--amber">Private for now</span>
+
+    ---
+
+    Tools to take a robot from CAD to a simulation that behaves and to drive real and simulated arms from one app.
+    Eskista, our humanoid robot family, is in design.
+
+    [About robotics](learn/system.md#robotics)
 
 </div>
 
 ## How the pieces fit
 
-<!-- figure: system-map -->
+<!-- figure: chip-to-cloud -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="diagrams/system-map.dark.svg">
-  <img src="diagrams/system-map.svg"
-    alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a
-    driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the
-    handbook and driver-requests start, check and release every repository.">
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/chip-to-cloud.dark.svg">
+  <img src="diagrams/chip-to-cloud.svg"
+    alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip
+    drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them
+    HIL stations, the tooling and process, and the robotics tools.">
 </picture>
 <!-- /figure -->
 
-Your firmware calls a driver. The driver knows the chip and nothing about your MCU: it reaches the bus only through
-the hooks of a port class. Beside that path sits the tooling lane: the templates start a repository, `ci-tools` runs
-the same checks in all of them, the handbook says what those checks enforce, and the request repository takes the
-asks for new drivers.
+Your firmware calls a driver, directly or through kb-core. The driver knows the chip and nothing about your MCU: it
+reaches the bus only through a port. Products with a Linux computer run Pulsar, and Probe joins them to Nebula, the
+fleet cloud. Each layer knows only the one below it, so you can use one without the others.
+
+[Walk through the layers](learn/system.md){ .md-button .md-button--primary }
+[Explore every project](learn/explore.md){ .md-button }
 
 ## Why it's different
 
@@ -111,7 +133,7 @@ asks for new drivers.
 
     ---
 
-    Each driver states how far it has been checked on real hardware as a level, H0 to H2. All 22 are at H0 today:
+    Each driver states how far it has been checked on real hardware as a level, H0 to H2. All 24 are at H0 today:
     host-tested and fuzzed, not yet verified on a bench. Every README says so.
 
 </div>
@@ -164,6 +186,15 @@ manufacturer's own process asks for.
 ## Where to start
 
 <div class="grid cards" markdown>
+
+- **I want to learn how it all fits**
+
+    ---
+
+    Pick a reading path for firmware, hardware, devices, robotics or quality, and step through one reading from a
+    sensor to the cloud.
+
+    [Start learning](learn/index.md)
 
 - **I want to use a driver**
 

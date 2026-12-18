@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1008" viewBox="0 0 1200 1008" role="img" aria-labelledby="chip-to-cloud-title chip-to-cloud-desc" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="chip-to-cloud-title">Kokeb Labs from the chip to the cloud</title>
+<desc id="chip-to-cloud-desc">Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools.</desc>
+<defs><marker id="chip-to-cloud-arrow-rail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6C7889"/></marker></defs>
+<rect x="0.5" y="0.5" width="1199" height="1007" rx="16" fill="#0E131A" stroke="#283241"/>
+<text x="32" y="46.8" font-size="16" font-weight="700" letter-spacing="1.2" fill="#F8D27A">KOKEB LABS</text>
+<text x="32" y="85.6" font-size="32" font-weight="700" fill="#E8EDF3">Kokeb Labs from the chip to the cloud</text>
+<text x="32" y="115.4" font-size="18" fill="#9AA6B5">Read from the top. Solid arrows run or call, dashed arrows carry data.</text>
+<rect x="32" y="131.4" width="1136" height="1" fill="#252F3C"/>
+<rect x="491.8" y="149.4" width="336.2" height="175" rx="16" fill="#1B232E" stroke="#3A4656" stroke-width="1.2"/>
+<rect x="32" y="149.4" width="427.8" height="647" rx="16" fill="#1B232E" stroke="#3A4656" stroke-width="1.2"/>
+<rect x="491.8" y="384.4" width="336.2" height="412" rx="16" fill="#1B232E" stroke="#3A4656" stroke-width="1.2"/>
+<path d="M245.9 287.4 L245.9 339.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M245.9 461.4 L245.9 513.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M245.9 610.4 L245.9 662.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M245.9 784.4 L245.9 852.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M659.9 522.4 L659.9 574.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M659.9 696.4 L659.9 852.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M726.8 425.4 L726.8 312.4" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<path d="M1018 616.4 L1018 892.9 Q1018 900.9 1010 900.9 L832 900.9" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<rect x="507.8" y="194.4" width="304.2" height="114" rx="12" fill="#151C26" stroke="#6C7889" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="48" y="194.4" width="395.8" height="89" rx="12" fill="#0F2A28" stroke="#2BB3A3" stroke-width="1.4"/>
+<rect x="48" y="202.4" width="4" height="73" rx="2" fill="#2BB3A3"/>
+<rect x="48" y="343.4" width="395.8" height="114" rx="12" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<rect x="48" y="351.4" width="4" height="98" rx="2" fill="#F4B942"/>
+<rect x="48" y="517.4" width="395.8" height="89" rx="12" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<rect x="48" y="525.4" width="4" height="73" rx="2" fill="#F4B942"/>
+<rect x="48" y="666.4" width="395.8" height="114" rx="12" fill="#0F2A28" stroke="#2BB3A3" stroke-width="1.4"/>
+<rect x="48" y="674.4" width="4" height="98" rx="2" fill="#2BB3A3"/>
+<rect x="507.8" y="429.4" width="304.2" height="89" rx="12" fill="#151C26" stroke="#6C7889" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="507.8" y="578.4" width="304.2" height="114" rx="12" fill="#151C26" stroke="#6C7889" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="32" y="856.4" width="796" height="89" rx="12" fill="#1B232E" stroke="#94A3B8" stroke-width="1.4"/>
+<rect x="32" y="864.4" width="4" height="73" rx="2" fill="#94A3B8"/>
+<rect x="868" y="149.4" width="300" height="163" rx="12" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<rect x="868" y="157.4" width="4" height="147" rx="2" fill="#F4B942"/>
+<rect x="868" y="336.4" width="300" height="114" rx="12" fill="#151C26" stroke="#6C7889" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="868" y="474.4" width="300" height="138" rx="12" fill="#151C26" stroke="#6C7889" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="531.8" y="229.4" font-size="20" font-weight="700" fill="#E8EDF3">Nebula</text>
+<text x="531.8" y="260" font-size="17" fill="#D2DAE4">the fleet cloud: device</text>
+<text x="531.8" y="284.7" font-size="17" fill="#D2DAE4">identity, updates, a console</text>
+<rect x="723.5" y="208.4" width="74.5" height="26" rx="13" fill="#2A2113" stroke="#6B5424" stroke-width="1"/>
+<text x="731.5" y="226.5" font-size="16" font-weight="700" fill="#F8D27A">private</text>
+<text x="507.8" y="178.4" font-size="17" font-weight="700" fill="#E2E8F0">IN THE CLOUD</text>
+<text x="72" y="229.4" font-size="20" font-weight="700" fill="#A7F3E6">Your product firmware</text>
+<text x="72" y="260" font-size="17" fill="#D2DAE4">the application of one device</text>
+<text x="72" y="378.4" font-size="20" font-weight="700" fill="#F8D27A">kb-core</text>
+<text x="72" y="409" font-size="17" fill="#D2DAE4">errors, RTOS, bus contracts, DMA,</text>
+<text x="72" y="433.7" font-size="17" fill="#D2DAE4">handlers; public release candidate</text>
+<text x="72" y="552.4" font-size="20" font-weight="700" fill="#F8D27A">Chip drivers</text>
+<text x="72" y="583" font-size="17" fill="#D2DAE4">one C++20 library per chip, no SDK calls</text>
+<text x="72" y="701.4" font-size="20" font-weight="700" fill="#A7F3E6">MCU port</text>
+<text x="72" y="732" font-size="17" fill="#D2DAE4">bus, pin and timer hooks for ESP32,</text>
+<text x="72" y="756.7" font-size="17" fill="#D2DAE4">STM32 or yours</text>
+<text x="531.8" y="464.4" font-size="20" font-weight="700" fill="#E8EDF3">Probe</text>
+<text x="531.8" y="495" font-size="17" fill="#D2DAE4">the device agent; on its way</text>
+<rect x="740.3" y="443.4" width="57.7" height="26" rx="13" fill="#2A2113" stroke="#6B5424" stroke-width="1"/>
+<text x="748.3" y="461.5" font-size="16" font-weight="700" fill="#F8D27A">early</text>
+<text x="531.8" y="613.4" font-size="20" font-weight="700" fill="#E8EDF3">Pulsar</text>
+<text x="531.8" y="644" font-size="17" fill="#D2DAE4">embedded Linux: signed boot,</text>
+<text x="531.8" y="668.7" font-size="17" fill="#D2DAE4">A/B updates</text>
+<rect x="723.5" y="592.4" width="74.5" height="26" rx="13" fill="#2A2113" stroke="#6B5424" stroke-width="1"/>
+<text x="731.5" y="610.5" font-size="16" font-weight="700" fill="#F8D27A">private</text>
+<text x="48" y="178.4" font-size="17" font-weight="700" fill="#E2E8F0">MICROCONTROLLER</text>
+<text x="507.8" y="413.4" font-size="17" font-weight="700" fill="#E2E8F0">LINUX COMPUTER</text>
+<text x="56" y="891.4" font-size="20" font-weight="700" fill="#E2E8F0">Boards and chips</text>
+<text x="56" y="922" font-size="17" fill="#D2DAE4">Kokeb boards, or yours: the MCU, the Linux module and the chips they talk to</text>
+<rect x="221.4" y="301.4" width="49.1" height="24" rx="12" fill="#0E131A"/>
+<text x="245.9" y="319.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">calls</text>
+<rect x="221.4" y="475.4" width="49.1" height="24" rx="12" fill="#0E131A"/>
+<text x="245.9" y="493.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">calls</text>
+<rect x="169.3" y="624.4" width="153.2" height="24" rx="12" fill="#0E131A"/>
+<text x="245.9" y="642.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">through its hooks</text>
+<rect x="186.1" y="806.4" width="119.7" height="24" rx="12" fill="#0E131A"/>
+<text x="245.9" y="824.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">bus transfers</text>
+<rect x="623.4" y="536.4" width="73.1" height="24" rx="12" fill="#0E131A"/>
+<text x="659.9" y="554.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">runs on</text>
+<rect x="623.4" y="762.4" width="73.1" height="24" rx="12" fill="#0E131A"/>
+<text x="659.9" y="780.2" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">runs on</text>
+<rect x="616.9" y="356.9" width="220" height="24" rx="12" fill="#0E131A"/>
+<text x="726.8" y="374.7" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">reports, receives updates</text>
+<text x="892" y="184.4" font-size="20" font-weight="700" fill="#F8D27A">Tooling and process</text>
+<text x="892" y="215" font-size="17" fill="#D2DAE4">templates start a repository,</text>
+<text x="892" y="239.7" font-size="17" fill="#D2DAE4">ci-tools checks and releases</text>
+<text x="892" y="264.4" font-size="17" fill="#D2DAE4">it, the handbook holds the</text>
+<text x="892" y="289" font-size="17" fill="#D2DAE4">rules</text>
+<text x="892" y="371.4" font-size="20" font-weight="700" fill="#E8EDF3">Robotics tools</text>
+<text x="892" y="402" font-size="17" fill="#D2DAE4">design, simulate and drive</text>
+<text x="892" y="426.7" font-size="17" fill="#D2DAE4">robots</text>
+<rect x="1079.5" y="350.4" width="74.5" height="26" rx="13" fill="#2A2113" stroke="#6B5424" stroke-width="1"/>
+<text x="1087.5" y="368.5" font-size="16" font-weight="700" fill="#F8D27A">private</text>
+<text x="892" y="509.4" font-size="20" font-weight="700" fill="#E8EDF3">HIL stations</text>
+<text x="892" y="540" font-size="17" fill="#D2DAE4">flash and test firmware on</text>
+<text x="892" y="564.7" font-size="17" fill="#D2DAE4">real boards, for people and</text>
+<text x="892" y="589.3" font-size="17" fill="#D2DAE4">agents</text>
+<rect x="1079.5" y="488.4" width="74.5" height="26" rx="13" fill="#2A2113" stroke="#6B5424" stroke-width="1"/>
+<text x="1087.5" y="506.5" font-size="16" font-weight="700" fill="#F8D27A">private</text>
+<rect x="984.2" y="839.6" width="67.6" height="24" rx="12" fill="#0E131A"/>
+<text x="1018" y="857.4" font-size="16" font-weight="500" text-anchor="middle" fill="#9AA6B5">test on</text>
+<rect x="32" y="957.8" width="14" height="14" rx="4" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<text x="54" y="972.4" font-size="16" fill="#9AA6B5">Kokeb Labs</text>
+<rect x="172.4" y="957.8" width="14" height="14" rx="4" fill="#0F2A28" stroke="#2BB3A3" stroke-width="1.4"/>
+<text x="194.4" y="972.4" font-size="16" fill="#9AA6B5">yours to write</text>
+<rect x="328.5" y="957.8" width="14" height="14" rx="4" fill="#1B232E" stroke="#94A3B8" stroke-width="1.4"/>
+<text x="350.5" y="972.4" font-size="16" fill="#9AA6B5">hardware</text>
+<path d="M450.5 965.8L480.5 965.8" fill="none" stroke="#6C7889" stroke-width="2.2" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<text x="494.5" y="972.4" font-size="16" fill="#9AA6B5">runs or calls</text>
+<path d="M616.3 965.8L646.3 965.8" fill="none" stroke="#6C7889" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#chip-to-cloud-arrow-rail)"/>
+<text x="660.3" y="972.4" font-size="16" fill="#9AA6B5">carries data</text>
+</svg>

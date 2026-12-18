@@ -3,6 +3,12 @@
 # (diagrams/index.md) is linked from each figure, not from the tabs.
 nav:
   - Home: index.md
+  - Learn:
+      - Start here: learn/index.md
+      - How the system fits together: learn/system.md
+      - Explore the projects: learn/explore.md
+      - Documentation sites: learn/docs.md
+      - Glossary: learn/glossary.md
   - Projects: projects.md
   - How we build: principles.md
   - Roadmap: roadmap.md
