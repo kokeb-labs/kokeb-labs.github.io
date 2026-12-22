@@ -23,6 +23,20 @@ Drawn from:
 
 - [`docs/model/assurance-levels.matrix.yml`](../model/assurance-levels.matrix.yml)
 
+## Kokeb Labs from the chip to the cloud
+
+<!-- figure: chip-to-cloud -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="chip-to-cloud.dark.svg">
+  <img src="chip-to-cloud.svg"
+    alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip
+    drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them
+    HIL stations, the tooling and process, and the robotics tools.">
+</picture>
+<!-- /figure -->
+
+Figure module: [`docs/diagrams/figures/chip-to-cloud.py`](../../docs/diagrams/figures/chip-to-cloud.py)
+
 ## What stands between a datasheet and a release candidate
 
 <!-- figure: driver-gates -->
@@ -99,9 +113,9 @@ Drawn from:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="system-map.dark.svg">
   <img src="system-map.svg"
-    alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a
-    driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the
-    handbook and driver-requests start, check and release every repository.">
+    alt="System map: your firmware calls chip drivers, directly or through kb-core; a driver reaches the chip
+    only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-
+    requests start, check and release every repository.">
 </picture>
 <!-- /figure -->
 

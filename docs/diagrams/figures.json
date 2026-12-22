@@ -16,6 +16,15 @@
     "twin": true,
     "font": ""
   },
+  "chip-to-cloud": {
+    "title": "Kokeb Labs from the chip to the cloud",
+    "alt": "Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools.",
+    "description": "Top to bottom, from the cloud down to the hardware. Solid arrows run or call something; dashed arrows carry data. In the cloud, Nebula looks after a fleet of devices. A device can hold two kinds of computer. On a microcontroller, your product firmware calls kb-core, kb-core calls the chip drivers, and a driver reaches its chip only through the hooks of an MCU port. On a Linux computer, Pulsar is the operating system and Probe, the small device agent, runs on it and exchanges updates and reports with Nebula. Both kinds of computer sit on boards, and the chips are on those boards. On the right, beside this path: the tooling and process start, check and release every repository, the robotics tools design, simulate and drive robots, and HIL stations test firmware on real boards. Dashed cards are private while they mature, or early.",
+    "profile": "overview",
+    "width": 1200,
+    "source": "docs/diagrams/figures/chip-to-cloud.py",
+    "sources": []
+  },
   "driver-gates": {
     "title": "What stands between a datasheet and a release candidate",
     "alt": "Pipeline in four columns in which a public datasheet and an independent chip model feed the CI checks, an independent review round follows, and a release candidate with a stated hardware level comes out.",
@@ -86,8 +95,8 @@
   },
   "system-map": {
     "title": "How Kokeb Labs fits together",
-    "alt": "System map: your firmware calls chip drivers, directly or through kb-core when it is released; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository.",
-    "description": "Top to bottom, each arrow is a call. Your firmware calls the chip drivers directly today, or through kb-core when it is released; a driver reaches the chip only through the hooks of an MCU port, which is a short class you write or a ready one for ESP32 or STM32; the port drives the chip on your board. Dashed cards are in development or at an early stage. At the top right, the open boards your firmware can run on, built around the drivers. On the right, the tooling and process every repository uses: driver-template starts a driver, board-template starts a board, ci-tools checks, documents and releases them all, the handbook holds the rules the checks enforce, espidf-tools builds and flashes ESP-IDF projects, and driver-requests takes the requests for new drivers.",
+    "alt": "System map: your firmware calls chip drivers, directly or through kb-core; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository.",
+    "description": "Top to bottom, each arrow is a call. Your firmware calls the chip drivers directly, or through kb-core; a driver reaches the chip only through the hooks of an MCU port, which is a short class you write or a ready one for ESP32 or STM32; the port drives the chip on your board. Dashed cards are at an early stage. At the top right, the open boards your firmware can run on, built around the drivers. On the right, the tooling and process every repository uses: driver-template starts a driver, board-template starts a board, ci-tools checks, documents and releases them all, the handbook holds the rules the checks enforce, espidf-tools builds and flashes ESP-IDF projects, and driver-requests takes the requests for new drivers.",
     "profile": "overview",
     "width": 1200,
     "source": "docs/diagrams/figures/system-map.py",

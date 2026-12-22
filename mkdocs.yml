@@ -12,7 +12,8 @@
 # Pages: docs/, order: docs/.nav.yml, rules: docs/DOCS-STYLE-GUIDE.md in ci-tools.
 site_name: Kokeb Labs
 site_description: >-
-  Open, brand-free drivers, firmware building blocks and tools for embedded systems.
+  Open drivers, firmware building blocks, boards and tools for embedded systems, and a place to learn how they fit
+  together.
 repo_url: https://github.com/kokeb-labs/kokeb-labs.github.io
 
 # The figure index is linked from each figure's caption, not from the tabs.
@@ -26,3 +27,10 @@ plugins:
   - kokeb
   - search
   - awesome-nav
+
+# The learning components (layer stack, step-through tour, project explorer, table and glossary filter). Pages work
+# without them: the script only adds controls to content that is already readable.
+extra_css:
+  - assets/learn/kb-learn.css
+extra_javascript:
+  - assets/learn/kb-learn.js
