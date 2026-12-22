@@ -86,6 +86,8 @@
   <noscript><link rel="stylesheet" href="../assets/kokeb/fonts.css"></noscript>
 
     
+      <link rel="stylesheet" href="../assets/learn/kb-learn.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -260,6 +262,28 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
       <a href="../projects/" class="md-tabs__link">
         
@@ -402,6 +426,73 @@
   
 
       </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../learn/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -661,26 +752,36 @@
 <div class="kb-steps">
 <ol>
 <li><strong>Foundations</strong> <span class="kb-badge kb-badge--teal">Done</span>
-   The organisation and its settings as code, <code>ci-tools</code> v1, <code>espidf-tools</code> v1, <code>driver-template</code>, the handbook and
-   the documentation platform, and this portal.</li>
-<li><strong>Chip drivers</strong> <span class="kb-badge kb-badge--teal">22 release candidates</span>
-   22 public drivers, each tagged <code>v0.1.0-rc.1</code> with host tests, a fuzzer, MISRA C++:2023 checks, an ESP32 example and
-   a documentation site, in the <a href="https://github.com/kokeb-labs-drivers">kokeb-labs-drivers</a> organisation. The
+   The organisations and their settings as code, <code>ci-tools</code> v1, <code>espidf-tools</code> v1, <code>driver-template</code>, the handbook,
+   the documentation platform and this portal.</li>
+<li><strong>Chip drivers</strong> <span class="kb-badge kb-badge--teal">24 release candidates</span>
+   24 public drivers, each at a release candidate with host tests, a fuzzer, MISRA C++:2023 checks, an ESP32 example
+   and a documentation site, in the <a href="https://github.com/kokeb-labs-drivers">kokeb-labs-drivers</a> organisation. The
    <a href="../contributing/#request-a-driver">driver request pipeline</a> decides which chip comes next.</li>
+<li><strong>kb-core and MCU ports</strong> <span class="kb-badge kb-badge--teal">Public release candidates</span>
+   <a href="https://kokeb-labs-platform.github.io/kb-core/latest/">kb-core</a> is public, with its browser configurator, and
+   the <a href="https://kokeb-labs-drivers.github.io/port-esp32/">ESP32</a> and
+   <a href="https://kokeb-labs-drivers.github.io/port-stm32/">STM32</a> ports are public release candidates. APIs may still
+   change before 0.1.0. Drivers stay usable without them.</li>
 <li><strong>Hardware validation</strong> <span class="kb-badge kb-badge--amber">Next</span>
    Every driver is at level H0 today. A driver moves to H1 when a defined bench rig has run its example with the logs
    kept, and to H2 when a hardware engineer signs off. A release candidate that passes the bench is tagged again, on
-   the same commit, as its release. Help with a bench is welcome: see <a href="../contributing/">contributing</a>.</li>
-<li><strong>kb-core and MCU ports</strong> <span class="kb-badge kb-badge--amber">In development</span>
-   The framework that joins drivers to interfaces, handlers and an RTOS layer, and ports for ESP32 and STM32. These
-   repositories are not public yet. Drivers stay usable without them.</li>
+   the same commit, as its release. The HIL stations are being built for this step: benches of real boards that
+   people and agents share safely.</li>
 <li><strong>Open boards</strong> <span class="kb-badge kb-badge--amber">Started</span>
    Open KiCad boards built around the drivers, in the
    <a href="https://github.com/kokeb-labs-boards">kokeb-labs-boards</a> organisation, each traced from its needs to its
    test results. <code>board-template</code>, the parts library and the circuit-block library exist; the first board, a BMP581
    breakout, is at concept stage and nothing has been built or verified yet.</li>
-<li><strong>Tools for users</strong>
-   A command-line tool, a board configurator and a documentation hub. Planned: nothing to try yet.</li>
+<li><strong>Connected devices</strong> <span class="kb-badge kb-badge--amber">In development</span>
+   Pulsar, an embedded Linux for devices that have to be secure and easy to update; Nebula, the fleet cloud; and
+   Probe, the agent that joins the two. They are private while they are prepared for release.</li>
+<li><strong>Robotics</strong> <span class="kb-badge kb-badge--amber">In development</span>
+   Tools to take a robot from CAD to simulation and to drive real and simulated arms, and Eskista, our humanoid robot
+   family, in design. Private while licences are settled.</li>
+<li><strong>A place to learn</strong> <span class="kb-badge kb-badge--amber">Started</span>
+   <a href="../learn/">Learning paths</a>, a walk through the whole system and a searchable list of every project and
+   documentation site, on this portal.</li>
 </ol>
 </div>
 <h2 id="language-standard">Language standard<a class="headerlink" href="#language-standard" title="Permanent link">&para;</a></h2>
@@ -692,6 +793,7 @@ when every compiler we ship for supports it and the checks are ready for it, not
 <li><strong>Discussions:</strong> questions and ideas in the <a href="https://github.com/kokeb-labs/.github/discussions">kokeb-labs discussions</a>
   and the <a href="https://github.com/kokeb-labs-drivers/.github/discussions">drivers discussions</a>.</li>
 <li><strong>Driver requests</strong> shape step 2: <a href="../contributing/#request-a-driver">ask for a chip</a>.</li>
+<li><strong>New to Kokeb Labs?</strong> <a href="../learn/">Start learning</a>.</li>
 </ul>
 
 
@@ -817,6 +919,8 @@ when every compiler we ship for supports it and the checks are ready for it, not
     
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../assets/learn/kb-learn.js"></script>
       
     <script>
     (function () {

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kokeb Labs builds open-source C++20 chip drivers, a firmware framework and the tooling and process that keep them trustworthy.">
+        <meta name="description" content="Kokeb Labs builds open-source C++20 chip drivers, the kb-core firmware core, open boards and the tooling and process that keep them trustworthy.">
       
       
       
@@ -14,7 +14,7 @@
       
       
       
-        <link rel="next" href="projects/">
+        <link rel="next" href="learn/">
       
       
         
@@ -84,6 +84,8 @@
   <noscript><link rel="stylesheet" href="assets/kokeb/fonts.css"></noscript>
 
     
+      <link rel="stylesheet" href="assets/learn/kb-learn.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -98,7 +100,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Embedded C++ for any MCU - Kokeb Labs">
-  <meta property="og:description" content="Kokeb Labs builds open-source C++20 chip drivers, a firmware framework and the tooling and process that keep them trustworthy.">
+  <meta property="og:description" content="Kokeb Labs builds open-source C++20 chip drivers, the kb-core firmware core, open boards and the tooling and process that keep them trustworthy.">
   <meta property="og:url" content="https://kokeb-labs.github.io/">
   <meta name="twitter:card" content="summary">
 
@@ -252,6 +254,28 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
   
 
       
@@ -525,6 +549,73 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="learn/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="projects/" class="md-nav__link">
         
@@ -752,61 +843,78 @@
 <p><span class="kb-kicker">Open-source embedded C++</span></p>
 <h1 id="write-the-driver-once-run-it-on-any-mcu">Write the driver once. Run it on any MCU.<a class="headerlink" href="#write-the-driver-once-run-it-on-any-mcu" title="Permanent link">&para;</a></h1>
 <p>Kokeb Labs builds the software between your firmware and the chips on your board: C++20 drivers that never call
-a vendor SDK, a framework that joins them, and the tools and process that keep them trustworthy. You give a driver a
+a vendor SDK, kb-core to join them into a product, and the tools and process that keep them trustworthy. You give a driver a
 few small functions for your bus, and the same code runs on ESP32, STM32, RP2040 or your laptop, where its tests
 run without hardware. MIT licensed.</p>
 <p><a class="md-button md-button--primary" href="projects/#chip-drivers">Browse the drivers</a>
+<a class="md-button" href="learn/">Learn how it fits</a>
 <a class="md-button" href="contributing/#request-a-driver">Request a driver</a>
 <a class="md-button" href="https://github.com/kokeb-labs">GitHub</a></p>
 </div>
 <h2 id="what-kokeb-labs-is">What Kokeb Labs is<a class="headerlink" href="#what-kokeb-labs-is" title="Permanent link">&para;</a></h2>
-<p><em>Kokeb (ኮከብ) means "star" in Amharic.</em> Kokeb Labs is one project with four parts:</p>
+<p><em>Kokeb (ኮከብ) means "star" in Amharic.</em> Kokeb Labs builds every layer between a chip on a board and the people who
+look after a fleet of devices, in six areas:</p>
 <div class="grid cards">
 <ul>
 <li>
-<p><strong>Chip drivers</strong></p>
+<p><strong>Chip drivers</strong> <span class="kb-badge kb-badge--teal">Public</span></p>
 <hr />
-<p>One public repository per chip, named <code>driver-&lt;chip&gt;</code>: 22 today, from ADCs, encoders and sensors to motor
-controllers and a CANopen client. Each is a header-only C++20 library with a datasheet-backed documentation site.</p>
+<p>One repository per chip, named <code>driver-&lt;chip&gt;</code>: 24 today, from ADCs, encoders and sensors to motor controllers, a
+secure element and a CANopen client. Each is a header-only C++20 library with its own documentation site.</p>
 <p><a href="projects/#chip-drivers">See the drivers</a></p>
 </li>
 <li>
-<p><strong>Tooling and process</strong></p>
+<p><strong>Platform</strong> <span class="kb-badge kb-badge--teal">kb-core public</span></p>
 <hr />
-<p><code>driver-template</code> starts a driver in one command, <code>ci-tools</code> gives every repository the same checks, docs and
-releases, and <code>espidf-tools</code> builds ESP-IDF apps. The handbook holds the rules the checks enforce.</p>
-<p><a href="projects/#tooling-and-process">See the tooling</a></p>
+<p><code>kb-core</code> joins drivers into a product: errors, RTOS, bus contracts, DMA and a handler per driver, with ready
+ports for ESP32 and STM32. Pulsar, Nebula and Probe, for Linux devices and fleets, are private for now.</p>
+<p><a href="projects/#platform">See the platform</a></p>
 </li>
 <li>
-<p><strong>Open boards</strong></p>
+<p><strong>Open boards</strong> <span class="kb-badge kb-badge--amber">Concept</span></p>
 <hr />
 <p>KiCad boards built around the drivers, traced from needs to test results. A template, a parts library and a block
 library exist; the first board is at concept stage.</p>
 <p><a href="projects/#open-boards">See the boards</a></p>
 </li>
 <li>
-<p><strong>A framework, coming</strong></p>
+<p><strong>Tooling and process</strong> <span class="kb-badge kb-badge--teal">Public</span></p>
 <hr />
-<p><code>kb-core</code> joins drivers to ports and an RTOS layer, with ports for ESP32 and STM32. It is in development and not
-public yet. Drivers do not wait for it: they work on their own.</p>
-<p><a href="roadmap/">Read the roadmap</a></p>
+<p><code>driver-template</code> starts a driver in one command, <code>ci-tools</code> gives every repository the same checks, docs and
+releases, and <code>espidf-tools</code> builds ESP-IDF apps. The handbook holds the rules the checks enforce.</p>
+<p><a href="projects/#tooling-and-process">See the tooling</a></p>
+</li>
+<li>
+<p><strong>HIL stations</strong> <span class="kb-badge kb-badge--amber">Private for now</span></p>
+<hr />
+<p>Benches of real boards that people and AI agents share safely, to flash and test firmware on hardware with a
+record of every action. HIL is how a driver moves from a model to a real chip.</p>
+<p><a href="learn/system/#hil-stations">How HIL works</a></p>
+</li>
+<li>
+<p><strong>Robotics</strong> <span class="kb-badge kb-badge--amber">Private for now</span></p>
+<hr />
+<p>Tools to take a robot from CAD to a simulation that behaves and to drive real and simulated arms from one app.
+Eskista, our humanoid robot family, is in design.</p>
+<p><a href="learn/system/#robotics">About robotics</a></p>
 </li>
 </ul>
 </div>
 <h2 id="how-the-pieces-fit">How the pieces fit<a class="headerlink" href="#how-the-pieces-fit" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
-<img src="diagrams/system-map.svg#only-light" alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045"><img src="diagrams/system-map.dark.svg#only-dark" alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045">
-<figcaption>How Kokeb Labs fits together</figcaption>
+<img src="diagrams/chip-to-cloud.svg#only-light" alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools." width="1200" height="1008"><img src="diagrams/chip-to-cloud.dark.svg#only-dark" alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools." width="1200" height="1008">
+<figcaption>Kokeb Labs from the chip to the cloud</figcaption>
 </figure>
 
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
-<p>Top to bottom, each arrow is a call. Your firmware calls the chip drivers directly today, or through kb-core when it is released; a driver reaches the chip only through the hooks of an MCU port, which is a short class you write or a ready one for ESP32 or STM32; the port drives the chip on your board. Dashed cards are in development or at an early stage. At the top right, the open boards your firmware can run on, built around the drivers. On the right, the tooling and process every repository uses: driver-template starts a driver, board-template starts a board, ci-tools checks, documents and releases them all, the handbook holds the rules the checks enforce, espidf-tools builds and flashes ESP-IDF projects, and driver-requests takes the requests for new drivers.</p>
+<p>Top to bottom, from the cloud down to the hardware. Solid arrows run or call something; dashed arrows carry data. In the cloud, Nebula looks after a fleet of devices. A device can hold two kinds of computer. On a microcontroller, your product firmware calls kb-core, kb-core calls the chip drivers, and a driver reaches its chip only through the hooks of an MCU port. On a Linux computer, Pulsar is the operating system and Probe, the small device agent, runs on it and exchanges updates and reports with Nebula. Both kinds of computer sit on boards, and the chips are on those boards. On the right, beside this path: the tooling and process start, check and release every repository, the robotics tools design, simulate and drive robots, and HIL stations test firmware on real boards. Dashed cards are private while they mature, or early.</p>
 </details>
-<p>Your firmware calls a driver. The driver knows the chip and nothing about your MCU: it reaches the bus only through
-the hooks of a port class. Beside that path sits the tooling lane: the templates start a repository, <code>ci-tools</code> runs
-the same checks in all of them, the handbook says what those checks enforce, and the request repository takes the
-asks for new drivers.</p>
+<p>Your firmware calls a driver, directly or through kb-core. The driver knows the chip and nothing about your MCU: it
+reaches the bus only through a port. Products with a Linux computer run Pulsar, and Probe joins them to Nebula, the
+fleet cloud. Each layer knows only the one below it, so you can use one without the others.</p>
+<p><a class="md-button md-button--primary" href="learn/system/">Walk through the layers</a>
+<a class="md-button" href="learn/explore/">Explore every project</a></p>
 <h2 id="why-its-different">Why it's different<a class="headerlink" href="#why-its-different" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
@@ -831,7 +939,7 @@ fits small MCUs and safety reviews.</p>
 <li>
 <p><strong>Honest about status</strong></p>
 <hr />
-<p>Each driver states how far it has been checked on real hardware as a level, H0 to H2. All 22 are at H0 today:
+<p>Each driver states how far it has been checked on real hardware as a level, H0 to H2. All 24 are at H0 today:
 host-tested and fuzzed, not yet verified on a bench. Every README says so.</p>
 </li>
 </ul>
@@ -874,6 +982,13 @@ manufacturer's own process asks for.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
+<li>
+<p><strong>I want to learn how it all fits</strong></p>
+<hr />
+<p>Pick a reading path for firmware, hardware, devices, robotics or quality, and step through one reading from a
+sensor to the cloud.</p>
+<p><a href="learn/">Start learning</a></p>
+</li>
 <li>
 <p><strong>I want to use a driver</strong></p>
 <hr />
@@ -947,13 +1062,13 @@ line.</p>
         
         
           
-          <a href="projects/" class="md-footer__link md-footer__link--next" aria-label="Next: Projects">
+          <a href="learn/" class="md-footer__link md-footer__link--next" aria-label="Next: Start here">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Projects
+                Start here
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1014,6 +1129,8 @@ line.</p>
     
   
       <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="assets/learn/kb-learn.js"></script>
       
     <script>
     (function () {

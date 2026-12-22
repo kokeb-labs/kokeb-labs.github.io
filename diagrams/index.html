@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Open, brand-free drivers, firmware building blocks and tools for embedded systems.">
+        <meta name="description" content="Open drivers, firmware building blocks, boards and tools for embedded systems, and a place to learn how they fit together.">
       
       
       
@@ -82,6 +82,8 @@
   <noscript><link rel="stylesheet" href="../assets/kokeb/fonts.css"></noscript>
 
     
+      <link rel="stylesheet" href="../assets/learn/kb-learn.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -96,7 +98,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Figures - Kokeb Labs">
-  <meta property="og:description" content="Open, brand-free drivers, firmware building blocks and tools for embedded systems.">
+  <meta property="og:description" content="Open drivers, firmware building blocks, boards and tools for embedded systems, and a place to learn how they fit together.">
   <meta property="og:url" content="https://kokeb-labs.github.io/diagrams/">
   <meta name="twitter:card" content="summary">
 
@@ -256,6 +258,28 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
       <a href="../projects/" class="md-tabs__link">
         
@@ -406,6 +430,73 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../learn/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../projects/" class="md-nav__link">
         
@@ -546,6 +637,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kokeb-labs-from-the-chip-to-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokeb Labs from the chip to the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-stands-between-a-datasheet-and-a-release-candidate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -647,6 +749,17 @@ committed figure no longer matches the code. Each figure below lists the files i
 <ul>
 <li><a href="../model/assurance-levels.matrix.yml"><code>docs/model/assurance-levels.matrix.yml</code></a></li>
 </ul>
+<h2 id="kokeb-labs-from-the-chip-to-the-cloud">Kokeb Labs from the chip to the cloud<a class="headerlink" href="#kokeb-labs-from-the-chip-to-the-cloud" title="Permanent link">&para;</a></h2>
+<figure class="kb-figure">
+<img src="chip-to-cloud.svg#only-light" alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools." width="1200" height="1008" loading="lazy"><img src="chip-to-cloud.dark.svg#only-dark" alt="Layered map of Kokeb Labs: Nebula in the cloud; on a device, product firmware on kb-core, chip drivers and an MCU port, or Pulsar Linux with the Probe agent; boards carry the chips; beside them HIL stations, the tooling and process, and the robotics tools." width="1200" height="1008" loading="lazy">
+<figcaption>Kokeb Labs from the chip to the cloud</figcaption>
+</figure>
+
+<details class="kb-figure-desc">
+<summary>Figure description and sources</summary>
+<p>Top to bottom, from the cloud down to the hardware. Solid arrows run or call something; dashed arrows carry data. In the cloud, Nebula looks after a fleet of devices. A device can hold two kinds of computer. On a microcontroller, your product firmware calls kb-core, kb-core calls the chip drivers, and a driver reaches its chip only through the hooks of an MCU port. On a Linux computer, Pulsar is the operating system and Probe, the small device agent, runs on it and exchanges updates and reports with Nebula. Both kinds of computer sit on boards, and the chips are on those boards. On the right, beside this path: the tooling and process start, check and release every repository, the robotics tools design, simulate and drive robots, and HIL stations test firmware on real boards. Dashed cards are private while they mature, or early.</p>
+</details>
+<p>Figure module: <a href="https://github.com/kokeb-labs/kokeb-labs.github.io/blob/e1679542c71bd1136c46b79c90b6ff6390a7cef5/docs/diagrams/figures/chip-to-cloud.py"><code>docs/diagrams/figures/chip-to-cloud.py</code></a></p>
 <h2 id="what-stands-between-a-datasheet-and-a-release-candidate">What stands between a datasheet and a release candidate<a class="headerlink" href="#what-stands-between-a-datasheet-and-a-release-candidate" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
 <img src="driver-gates.svg#only-light" alt="Pipeline in four columns in which a public datasheet and an independent chip model feed the CI checks, an independent review round follows, and a release candidate with a stated hardware level comes out." width="1176" height="679" loading="lazy"><img src="driver-gates.dark.svg#only-dark" alt="Pipeline in four columns in which a public datasheet and an independent chip model feed the CI checks, an independent review round follows, and a release candidate with a stated hardware level comes out." width="1176" height="679" loading="lazy">
@@ -713,15 +826,15 @@ committed figure no longer matches the code. Each figure below lists the files i
 </ul>
 <h2 id="how-kokeb-labs-fits-together">How Kokeb Labs fits together<a class="headerlink" href="#how-kokeb-labs-fits-together" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
-<img src="system-map.svg#only-light" alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045" loading="lazy"><img src="system-map.dark.svg#only-dark" alt="System map: your firmware calls chip drivers, directly or through kb-core when it is released; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045" loading="lazy">
+<img src="system-map.svg#only-light" alt="System map: your firmware calls chip drivers, directly or through kb-core; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045" loading="lazy"><img src="system-map.dark.svg#only-dark" alt="System map: your firmware calls chip drivers, directly or through kb-core; a driver reaches the chip only through an MCU port; beside this path, the templates, ci-tools, the handbook and driver-requests start, check and release every repository." width="1200" height="1045" loading="lazy">
 <figcaption>How Kokeb Labs fits together</figcaption>
 </figure>
 
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
-<p>Top to bottom, each arrow is a call. Your firmware calls the chip drivers directly today, or through kb-core when it is released; a driver reaches the chip only through the hooks of an MCU port, which is a short class you write or a ready one for ESP32 or STM32; the port drives the chip on your board. Dashed cards are in development or at an early stage. At the top right, the open boards your firmware can run on, built around the drivers. On the right, the tooling and process every repository uses: driver-template starts a driver, board-template starts a board, ci-tools checks, documents and releases them all, the handbook holds the rules the checks enforce, espidf-tools builds and flashes ESP-IDF projects, and driver-requests takes the requests for new drivers.</p>
+<p>Top to bottom, each arrow is a call. Your firmware calls the chip drivers directly, or through kb-core; a driver reaches the chip only through the hooks of an MCU port, which is a short class you write or a ready one for ESP32 or STM32; the port drives the chip on your board. Dashed cards are at an early stage. At the top right, the open boards your firmware can run on, built around the drivers. On the right, the tooling and process every repository uses: driver-template starts a driver, board-template starts a board, ci-tools checks, documents and releases them all, the handbook holds the rules the checks enforce, espidf-tools builds and flashes ESP-IDF projects, and driver-requests takes the requests for new drivers.</p>
 </details>
-<p>Figure module: <a href="https://github.com/kokeb-labs/kokeb-labs.github.io/blob/6316dd7c3e4044c0a47f949c9da32ff53b7bdc1b/docs/diagrams/figures/system-map.py"><code>docs/diagrams/figures/system-map.py</code></a></p>
+<p>Figure module: <a href="https://github.com/kokeb-labs/kokeb-labs.github.io/blob/e1679542c71bd1136c46b79c90b6ff6390a7cef5/docs/diagrams/figures/system-map.py"><code>docs/diagrams/figures/system-map.py</code></a></p>
 
 
 
@@ -805,6 +918,8 @@ committed figure no longer matches the code. Each figure below lists the files i
     
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../assets/learn/kb-learn.js"></script>
       
     <script>
     (function () {
