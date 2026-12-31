@@ -20,7 +20,7 @@
         
       
       
-      <link rel="icon" href="assets/kokeb/favicon.svg">
+      <link rel="icon" href="assets/kokeb/favicon-2.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
@@ -74,14 +74,15 @@
 
 
     
-  <link rel="stylesheet" href="assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="assets/kokeb/kokeb.css"><link rel="stylesheet" href="assets/kokeb/kb-learn.css">
+  <link rel="stylesheet" href="assets/kokeb/brand-2.css">
 
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kokeb/inter-latin-wght-normal.woff2">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="assets/kokeb/fonts.css">
-  <noscript><link rel="stylesheet" href="assets/kokeb/fonts.css"></noscript>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kokeb/plex-sans-400.woff2">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="assets/kokeb/fonts-2.css">
+  <noscript><link rel="stylesheet" href="assets/kokeb/fonts-2.css"></noscript>
 
     
       <link rel="stylesheet" href="assets/learn/kb-learn.css">
@@ -95,8 +96,7 @@
   
   
   
-  <meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b2140" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Embedded C++ for any MCU - Kokeb Labs">
@@ -139,9 +139,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="." title="Kokeb Labs" class="md-header__button md-logo" aria-label="Kokeb Labs" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -381,9 +379,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="." title="Kokeb Labs" class="md-nav__button md-logo" aria-label="Kokeb Labs" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     Kokeb Labs
@@ -973,6 +969,32 @@ Fill in the bodies with your SDK's calls:</p>
 <p>The Firmware calls EnsureInitialized on the Driver. The Driver sends its first transfers to the Port, which moves the bytes on the bus to the Chip and returns the replies. The Driver checks the chip identity against the datasheet and returns a Result to the Firmware. A later measurement call goes through the Port the same way, and the Driver returns either the value in physical units or an Error, never a number it could not trust.</p>
 <p>Drawn from: <a href="model/one-measurement.seq.yml"><code>docs/model/one-measurement.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-one-measurement-1" aria-label="Participants of the figure">
+<li data-layer="fw"><span><b>Firmware</b></span></li>
+<li data-layer="drv"><span><b>Driver</b></span></li>
+<li data-layer="port"><span><b>Port</b></span></li>
+<li data-layer="chip"><span><b>Chip</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-one-measurement-1">
+<div class="kb-tour__step" data-layer="fw drv"><p><strong>Firmware</strong> calls <strong>Driver</strong>: <code>EnsureInitialized</code></p></div>
+<div class="kb-tour__step" data-layer="drv port"><p><strong>Driver</strong> calls <strong>Port</strong>: <code>Transfer</code></p></div>
+<div class="kb-tour__step" data-layer="port chip"><p><strong>Port</strong> calls <strong>Chip</strong>: <code>bytes on the bus</code></p></div>
+<div class="kb-tour__step" data-layer="chip port"><p><strong>Chip</strong> answers <strong>Port</strong> with <code>reply</code></p></div>
+<div class="kb-tour__step" data-layer="port drv"><p><strong>Port</strong> answers <strong>Driver</strong> with <code>reply</code></p></div>
+<div class="kb-tour__step" data-layer="drv"><p><strong>Driver</strong> does <code>check the chip ID</code></p></div>
+<div class="kb-tour__step" data-layer="drv fw"><p><strong>Driver</strong> answers <strong>Firmware</strong> with <code>Result</code></p></div>
+<div class="kb-tour__step" data-layer="fw drv"><p><strong>Firmware</strong> calls <strong>Driver</strong>: <code>measure</code></p></div>
+<div class="kb-tour__step" data-layer="drv port"><p><strong>Driver</strong> calls <strong>Port</strong>: <code>Transfer</code></p></div>
+<div class="kb-tour__step" data-layer="port drv"><p><strong>Port</strong> answers <strong>Driver</strong> with <code>bytes</code></p></div>
+<div class="kb-tour__step" data-layer="port"><p><strong>Port</strong>: only the port knows your MCU</p></div>
+<div class="kb-tour__step" data-layer="drv fw"><p><strong>Driver</strong> answers <strong>Firmware</strong> with <code>value or Error</code></p></div>
+</div>
+</div>
+</details>
+
 <h2 id="built-for-firmware-where-a-bug-can-hurt">Built for firmware where a bug can hurt<a class="headerlink" href="#built-for-firmware-where-a-bug-can-hurt" title="Permanent link">&para;</a></h2>
 <p>The process is written for software that may end up in a safety-classified product: MISRA C++:2023 checks on every
 pull request, an independent review of each driver, fuzzing, coverage gates, release candidates before releases and a
@@ -1132,7 +1154,7 @@ line.</p>
       
         <script src="assets/learn/kb-learn.js"></script>
       
-    <script>
+    <script defer src="assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
